@@ -1,0 +1,50 @@
+project_name: Lab03_Wholesale_Customers
+
+data_path: data/raw/wholesale_customers.csv
+processed_dir: data/processed
+model_dir: models
+image_dir: docs/images
+figure_dir: reports/figures
+
+# Sáu đặc trưng chi tiêu hằng năm (monetary units) dùng để tính khoảng cách.
+features:
+  - Fresh
+  - Milk
+  - Grocery
+  - Frozen
+  - Detergents_Paper
+  - Delicatessen
+
+# Chỉ dùng để mô tả / đối chiếu sau khi phân cụm, KHÔNG đưa vào mô hình.
+descriptor_columns:
+  - Channel
+  - Region
+channel_labels: {1: Horeca, 2: Retail}
+region_labels: {1: Lisbon, 2: Oporto, 3: Other}
+
+# Tiền xử lý
+log_transform: true          # chi tiêu lệch phải mạnh -> dùng log
+iqr_factor: 1.5              # quy tắc Tukey
+outlier_min_features: 2      # chỉ loại khách hàng ngoại lệ ở >= 2 đặc trưng
+
+# K-means
+k_values: [2, 3, 4, 5, 6, 7, 8]
+init: k-means++
+max_iter: 120
+tolerance: 0.0001
+random_state: 42
+silhouette_sample_size: 1000
+
+validation_metrics:
+  - inertia
+  - silhouette_sample
+  - calinski_harabasz
+  - davies_bouldin
+
+# Thực nghiệm mở rộng
+initializations: [random, k-means++]
+max_iter_candidates: [60, 120]
+preprocessing_variants:
+  - Raw_Z
+  - Log_Z
+  - Log_Z_Clean

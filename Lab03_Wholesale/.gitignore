@@ -1,0 +1,29 @@
+
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Runtime logs
+/logs/*
+!/logs/.gitkeep
+
+# Pipeline tracking results
+/progress_results/*
+!/progress_results/.gitkeep
+
+# Processed data generated during execution
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Generated notebook outputs
+/notebooks/lab03_outputs/*
+!/notebooks/lab03_outputs/.gitkeep

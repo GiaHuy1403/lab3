@@ -1,0 +1,9 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+nbformat
+nbconvert
+ipykernel
